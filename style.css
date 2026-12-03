@@ -1,0 +1,175 @@
+/* ==========================================================
+   Página principal — Projetos de Estudo
+   ========================================================== */
+
+/* Cores usadas na página (mude aqui para trocar o tema) */
+:root {
+  --fundo: #f4f5f7;
+  --superficie: #ffffff;
+  --texto: #1f2328;
+  --texto-suave: #5f6670;
+  --borda: #dfe2e6;
+  --destaque: #e8590c;      /* cor do HTML */
+  --destaque-css: #1c7ed6;  /* cor do CSS */
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --sombra-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Tema escuro automático, conforme a configuração do sistema */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #15171a;
+    --superficie: #1e2125;
+    --texto: #e9ecef;
+    --texto-suave: #9aa1a9;
+    --borda: #2e3238;
+    --sombra: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --sombra-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 16px 16px;
+}
+
+.topo h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.topo p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+/* ---------- Seções (Parte 1 e Parte 2) ---------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.parte {
+  margin-top: 40px;
+}
+
+.parte h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.etiqueta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #fff;
+  background-color: var(--destaque);
+}
+
+.etiqueta-css {
+  background-color: var(--destaque-css);
+}
+
+/* ---------- Grade de cards ---------- */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+/* Área do print: o texto fica atrás e a imagem cobre por cima */
+.card-imagem {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fundo);
+  border-bottom: 1px solid var(--borda);
+}
+
+.card-sem-print {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.card-imagem img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.card-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.card-numero {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.card-titulo {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 16px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+}
